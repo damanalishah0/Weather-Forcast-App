@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      width: 400px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    button:hover { background: #1976D2; }
+
+    #msg {
+      font-size: 13px;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .error   { background: #fdecea; color: #c62828; display: block !important; }
+    .success { background: #e8f5e9; color: #2e7d32; display: block !important; }
+    .loading { background: #e3f2fd; color: #1565c0; display: block !important; }
+
+    #result { display: none; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; }
+
+    #result p { font-size: 14px; color: #444; margin-bottom: 8px; }
+    #result p span { font-weight: bold; color: #111; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Weather App</h2>
+
+  <input type="text" id="apiKey" placeholder="API Key" />
+  <button onclick="saveKey()">Save API Key</button>
+
+  <input type="text" id="city" placeholder="City Name" onkeydown="if(event.key==='Enter') getWeather()" />
+  <button onclick="getWeather()">Get Weather</button>
+
+  <div id="msg"></div>
+
+  <div id="result">
+    <p>City: <span id="rCity"></span></p>
+    <p>Temperature: <span id="rTemp"></span></p>
+    <p>Feels Like: <span id="rFeels"></span></p>
+    <p>Condition: <span id="rDesc"></span></p>
+    <p>Humidity: <span id="rHumidity"></span></p>
+    <p>Wind Speed: <span id="rWind"></span></p>
+    <p>Pressure: <span id="rPressure"></span></p>
+    <p>Visibility: <span id="rVisibility"></span></p>
+    <p>Min Temp: <span id="rMin"></span></p>
+    <p>Max Temp: <span id="rMax"></span></p>
+  </div>
+</div>
+
+<script src="Script.js"></script>
+
+</body>
+</html>
